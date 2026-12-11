@@ -214,6 +214,16 @@ gitlab:
       # Minimum access level to push (same values)
       minPushAccessLevel: 40
 
+    # Flags tags not covered by a protected tag.
+    # Checked once the project has a tag or a job runs on tags.
+    # Needs a GitLab API token with read_api, reports not-evaluated otherwise.
+    tagMustBeProtected:
+      enabled: true
+      # Empty requires a protected tag `*` covering every tag.
+      namePatterns: []
+      # Also requires tag creation restricted to Maintainers or narrower.
+      requireCreationRestricted: true
+
     # Premium/Ultimate only (passes vacuously on Free).
     mergeRequestApprovalRulesMustRequireMinimumApprovals:
       enabled: false
@@ -388,3 +398,12 @@ gitlab:
       enabled: true
       # Also flags insecure daemon config (DOCKER_TLS_CERTDIR="" or DOCKER_HOST tcp://...:2375).
       detectInsecureDaemon: true
+
+# Declares what a job does, so the PBOM lists each matching job (GitLab only).
+# A declared name replaces the built-in of that name, printed by `plumber capabilities defaults`.
+# capabilities:
+#   - name: secret_detection
+#     recognizers:
+#       - tool: gitleaks
+#         images: ["*gitleaks*"]
+#         commands: ["*gitleaks*"]

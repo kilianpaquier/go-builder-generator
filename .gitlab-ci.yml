@@ -3,15 +3,9 @@
 ---
 include:
   - local: .gitlab/pipelines/semantic-release.yml
-    rules:
-      - if: '$CI_PIPELINE_SOURCE == "schedule"'
-        when: never
-      - when: always
   - local: .gitlab/pipelines/integration.yml
     rules:
       - if: '$CI_PIPELINE_SOURCE == "schedule"'
-        when: never
-      - if: '$CI_COMMIT_TAG'
         when: never
       - when: always
   - local: .gitlab/pipelines/kickr.yml

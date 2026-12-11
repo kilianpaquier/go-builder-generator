@@ -4,7 +4,7 @@
 include:
   # semantic-release template
   # https://gitlab.com/to-be-continuous/semantic-release
-  - remote: https://gitlab.com/to-be-continuous/semantic-release/-/raw/f7c8ec592083596d1b392778582f160c1a2a0379/templates/gitlab-ci-semrel.yml # 4.3.0
+  - remote: https://gitlab.com/to-be-continuous/semantic-release/-/raw/95146b8cd109c7ce4d1a908fdf8b815f4734c170/templates/gitlab-ci-semrel.yml # 4.4.0
     inputs:
       auto-release-enabled: false
       branches-ref: /^(alpha|beta|dev|develop|main|next|rc|staging|v[0-9]+(\.[0-9]+)?\.x)$/
@@ -20,6 +20,10 @@ include:
     GITLAB_TOKEN: $RELEASE_TOKEN
 
 semantic-release-info:
+  rules: [when: never]
+
+version:
+  extends: semantic-release-info
   rules: [when: on_success]
   variables:
     SEMREL_DRY_RUN: "true"
@@ -47,11 +51,18 @@ semantic-release-info:
     - cat "$SEMREL_CONFIG_DIR/semrel.out.env"
 
 semantic-release:
-  interruptible: false
-  dependencies:
-    - go-build
+  variables:
+    SEMREL_RELEASE_DISABLED: "true"
 
-semantic-release:dry-run:
+release:
   extends: semantic-release
+  # downloads every earlier stage's artifacts (go-build dist, node-build) instead of TBC's none
+  dependencies: null
+  variables:
+    SEMREL_RELEASE_DISABLED: "false"
+  interruptible: false
+
+release:dry-run:
+  extends: release
   variables:
     SEMREL_DRY_RUN: "true"
