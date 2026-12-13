@@ -46,7 +46,7 @@ func (f *funcPrefixer) Valid() error {
 
 	// retrieve prefixers associated to func outputs
 	if f.Results != nil {
-		f.ResultsPrefixers = make([]Prefixer, 0, len(f.Params.List))
+		f.ResultsPrefixers = make([]Prefixer, 0, len(f.Results.List))
 		for _, field := range f.Results.List {
 			prefixer := NewPrefixerEditor(NewPrefixer(field.Type), editor(field))
 			errs = append(errs, prefixer.Valid())
@@ -67,7 +67,7 @@ func (f *funcPrefixer) ToString(sourcePackage string, typeParams []string, prefi
 	for _, field := range f.ParamsPrefixers {
 		stringType, paramExported := field.ToString(sourcePackage, typeParams)
 
-		// don't affect directly because once exported is false, it should stays even if other fields are exported
+		// don't assign directly because once exported is false, it should stay even if other fields are exported
 		if !paramExported {
 			exported = false
 		}
@@ -80,7 +80,7 @@ func (f *funcPrefixer) ToString(sourcePackage string, typeParams []string, prefi
 	for _, field := range f.ResultsPrefixers {
 		stringType, resultExported := field.ToString(sourcePackage, typeParams)
 
-		// don't affect directly because once exported is false, it should stays even if other fields are exported
+		// don't assign directly because once exported is false, it should stay even if other fields are exported
 		if !resultExported {
 			exported = false
 		}

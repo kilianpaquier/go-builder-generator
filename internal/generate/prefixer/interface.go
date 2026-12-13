@@ -63,7 +63,7 @@ func (i *interfacePrefixer) ToString(sourcePackage string, typeParams []string, 
 	for _, field := range i.MethodsPrefixers {
 		stringType, fieldExported := field.ToString(sourcePackage, typeParams)
 
-		// don't affect directly because once exported is false, it should stays even if other fields are exported
+		// don't assign directly because once exported is false, it should stay even if other fields are exported
 		if !fieldExported {
 			exported = false
 		}

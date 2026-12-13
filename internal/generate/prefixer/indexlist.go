@@ -45,7 +45,7 @@ func (i *indexListPrefixer) ToString(sourcePackage string, typeParams []string, 
 	for _, indice := range i.IndicesPrefixers {
 		stringType, indiceExported := indice.ToString(sourcePackage, typeParams)
 
-		// don't affect directly because once exported is false, it should stays even if other fields are exported
+		// don't assign directly because once exported is false, it should stay even if other fields are exported
 		if !indiceExported {
 			exported = false
 		}

@@ -38,6 +38,18 @@ func (b *ArrayAndSliceBuilder) ArrayBinaryLen(arrayBinaryLen [2 * 3]int64) *Arra
 	return b
 }
 
+// ArrayBuiltinLen sets ArrayAndSlice's ArrayBuiltinLen.
+func (b *ArrayAndSliceBuilder) ArrayBuiltinLen(arrayBuiltinLen [max(2, 3)]byte) *ArrayAndSliceBuilder {
+	b.build.ArrayBuiltinLen = arrayBuiltinLen
+	return b
+}
+
+// ArrayBuiltinVarLen sets ArrayAndSlice's ArrayBuiltinVarLen.
+func (b *ArrayAndSliceBuilder) ArrayBuiltinVarLen(arrayBuiltinVarLen [len(testdata.IntArray) + cap(testdata.IntArray)]byte) *ArrayAndSliceBuilder {
+	b.build.ArrayBuiltinVarLen = arrayBuiltinVarLen
+	return b
+}
+
 // ArrayCallEllipsisLen sets ArrayAndSlice's ArrayCallEllipsisLen.
 func (b *ArrayAndSliceBuilder) ArrayCallEllipsisLen(arrayCallEllipsisLen [unsafe.Sizeof(testdata.SumInts(55, testdata.IntSlice...))]byte) *ArrayAndSliceBuilder {
 	b.build.ArrayCallEllipsisLen = arrayCallEllipsisLen

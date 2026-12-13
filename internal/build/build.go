@@ -9,10 +9,10 @@ import (
 )
 
 var (
-	// devRegexp represents v0.0.0-<number of commits>-<vcs letter (g)><sha>
+	// devRegexp represents v0.0.0-<number of commits>-<vcs letter (g)><sha>.
 	devRegexp = regexp.MustCompile(`^v[0-9]+(\.[0-9]+){2}-[0-9]+-[a-z]`)
 
-	// preRegexp represents v0.0.0-<identifier>.<number of prerelease>
+	// preRegexp represents v0.0.0-<identifier>.<number of prerelease>.
 	preRegexp = regexp.MustCompile(`^v[0-9]+(\.[0-9]+){2}-[a-zA-Z]\.[0-9]+$`)
 )
 

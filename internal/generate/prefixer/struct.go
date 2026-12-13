@@ -46,7 +46,7 @@ func (s *structPrefixer) ToString(sourcePackage string, typeParams []string, pre
 	for _, field := range s.FieldsPrefixers {
 		stringType, fieldExported := field.ToString(sourcePackage, typeParams)
 
-		// don't affect directly because once exported is false, it should stays even if other fields are exported
+		// don't assign directly because once exported is false, it should stay even if other fields are exported
 		if !fieldExported {
 			exported = false
 		}

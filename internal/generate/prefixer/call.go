@@ -48,7 +48,7 @@ func (c *callPrefixer) ToString(sourcePackage string, typeParams []string, prefi
 	for _, arg := range c.ArgsPrefixers {
 		stringType, argExported := arg.ToString(sourcePackage, typeParams)
 
-		// don't affect directly because once exported is false, it should stays even if other args are exported
+		// don't assign directly because once exported is false, it should stay even if other args are exported
 		if !argExported {
 			exported = false
 		}
