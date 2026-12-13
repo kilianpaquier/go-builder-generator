@@ -1,3 +1,24 @@
+## [1.13.0](https://gitlab.com/kilianpaquier/go-builder-generator/compare/v1.12.3...v1.13.0) (2026-12-13)
+
+### Features
+
+* **prefixer:** support composite literals in array lengths ([3e79d5a](https://gitlab.com/kilianpaquier/go-builder-generator/commit/3e79d5a07f473e5cb194a462bde95ea2d005610f))
+
+### Bug Fixes
+
+* **field:** skip type validation for ignored and blank fields ([a9db862](https://gitlab.com/kilianpaquier/go-builder-generator/commit/a9db862b217aa778d08bff671f70474e8ac7d8d1))
+* **prefixer:** leave builtin functions unqualified in generated types ([f13984b](https://gitlab.com/kilianpaquier/go-builder-generator/commit/f13984bda37635e742a43c963e21bec173c7d314))
+
+### Chores
+
+* **deps:** update module github.com/huandu/xstrings to v1.6.6 ([272afa5](https://gitlab.com/kilianpaquier/go-builder-generator/commit/272afa545ebffd551544ffcf34d8dd6793fb987f))
+* **deps:** update module github.com/huandu/xstrings to v1.6.7 ([50e5566](https://gitlab.com/kilianpaquier/go-builder-generator/commit/50e556687d1538af3fb613a57d079c4d075107ee))
+
+### Continuous Integration
+
+* **deps:** update go toolchain directive to v1.27.5 [security] ([c561e36](https://gitlab.com/kilianpaquier/go-builder-generator/commit/c561e36fb406ebee1bf34f7fa78588589602e0ec))
+* **layout:** regenerate kickr layout ([534a66e](https://gitlab.com/kilianpaquier/go-builder-generator/commit/534a66e3d73dbbc710767161231cbfd214b091bf))
+
 ## [1.12.3](https://gitlab.com/kilianpaquier/go-builder-generator/compare/v1.12.2...v1.12.3) (2026-11-27)
 
 ### Chores
