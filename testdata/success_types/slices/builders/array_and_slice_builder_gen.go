@@ -62,6 +62,24 @@ func (b *ArrayAndSliceBuilder) ArrayCallLen(arrayCallLen [unsafe.Sizeof(uint64(0
 	return b
 }
 
+// ArrayCompositeLitEltsLen sets ArrayAndSlice's ArrayCompositeLitEltsLen.
+func (b *ArrayAndSliceBuilder) ArrayCompositeLitEltsLen(arrayCompositeLitEltsLen [unsafe.Sizeof([2]testdata.Int64Alias{1, 2})]byte) *ArrayAndSliceBuilder {
+	b.build.ArrayCompositeLitEltsLen = arrayCompositeLitEltsLen
+	return b
+}
+
+// ArrayCompositeLitLen sets ArrayAndSlice's ArrayCompositeLitLen.
+func (b *ArrayAndSliceBuilder) ArrayCompositeLitLen(arrayCompositeLitLen [unsafe.Sizeof(testdata.Pair{})]byte) *ArrayAndSliceBuilder {
+	b.build.ArrayCompositeLitLen = arrayCompositeLitLen
+	return b
+}
+
+// ArrayCompositeLitPkgLen sets ArrayAndSlice's ArrayCompositeLitPkgLen.
+func (b *ArrayAndSliceBuilder) ArrayCompositeLitPkgLen(arrayCompositeLitPkgLen [unsafe.Sizeof([1]context.Context{})]byte) *ArrayAndSliceBuilder {
+	b.build.ArrayCompositeLitPkgLen = arrayCompositeLitPkgLen
+	return b
+}
+
 // ArrayField sets ArrayAndSlice's ArrayField.
 func (b *ArrayAndSliceBuilder) ArrayField(arrayField [10]int64) *ArrayAndSliceBuilder {
 	b.build.ArrayField = arrayField
@@ -83,6 +101,12 @@ func (b *ArrayAndSliceBuilder) ArrayFieldPtrAlias(arrayFieldPtrAlias [10]*testda
 // ArrayFieldWithPkg sets ArrayAndSlice's ArrayFieldWithPkg.
 func (b *ArrayAndSliceBuilder) ArrayFieldWithPkg(arrayFieldWithPkg [10]context.Context) *ArrayAndSliceBuilder {
 	b.build.ArrayFieldWithPkg = arrayFieldWithPkg
+	return b
+}
+
+// MixedBlank sets ArrayAndSlice's MixedBlank.
+func (b *ArrayAndSliceBuilder) MixedBlank(mixedBlank int64) *ArrayAndSliceBuilder {
+	b.build.MixedBlank = mixedBlank
 	return b
 }
 

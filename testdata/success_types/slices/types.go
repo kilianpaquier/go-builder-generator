@@ -17,6 +17,10 @@ func sumInts(first int, nums ...int) int { return len(nums) + 1 }
 
 var intSlice = []int{1, 2, 3}
 
+type Pair struct{ A, B int64 }
+
+type pair struct{ a int64 }
+
 var IntArray [3]int
 
 type ArrayAndSlice struct {
@@ -29,9 +33,18 @@ type ArrayAndSlice struct {
 	ArrayCallLen           [unsafe.Sizeof(uint64(0))]byte
 	ArrayCallEllipsisLen   [unsafe.Sizeof(SumInts(55, IntSlice...))]byte
 	ArrayCallUnexportedLen [unsafe.Sizeof(sumInts(63, intSlice...))]byte
+	ArrayCompositeLitLen   [unsafe.Sizeof(Pair{})]byte
 	ArrayBuiltinLen        [max(2, 3)]byte
 
-	ArrayBuiltinVarLen [len(IntArray) + cap(IntArray)]byte
+	ArrayBuiltinVarLen             [len(IntArray) + cap(IntArray)]byte
+	ArrayCompositeLitEltsLen       [unsafe.Sizeof([2]Int64Alias{1, 2})]byte
+	ArrayCompositeLitPkgLen        [unsafe.Sizeof([1]context.Context{})]byte
+	ArrayCompositeLitUnexportedLen [unsafe.Sizeof(pair{})]byte
+	MixedBlank, _                  int64
+
+	_ [64 - unsafe.Sizeof(Pair{})%64]byte
+
+	IgnoredUnsupported [unsafe.Sizeof(func() {})]byte `builder:"ignore"`
 
 	SliceField          []int64
 	SliceFieldAlias     []Int64Alias

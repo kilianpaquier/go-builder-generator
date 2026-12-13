@@ -91,6 +91,10 @@ func NewPrefixer(input ast.Expr) Prefixer {
 	// field is a call expression, like for array length [unsafe.Sizeof(uint64(0))]byte
 	case *ast.CallExpr:
 		return &callPrefixer{CallExpr: expr}
+
+	// field is a composite literal, like for array length [unsafe.Sizeof(Header{})]byte
+	case *ast.CompositeLit:
+		return &compositeLitPrefixer{CompositeLit: expr}
 	}
 
 	// any other unanticipated types that could exist
