@@ -22,6 +22,20 @@ func parseField(astField *ast.Field, sourcePackage string, typeParams []string) 
 		return nil, fmt.Errorf("field '%v' options parsing: %w", astField.Names, err)
 	}
 
+	// blank fields (_) have no setter and don't compile in the builder, so they're ignored
+	if len(astField.Names) > 0 && !slices.ContainsFunc(astField.Names, func(name *ast.Ident) bool { return name.Name != "_" }) {
+		options.Ignore = true
+	}
+
+	// an ignored field has no setter, its type is never rendered and so it's not validated
+	// only default_func is kept because it's applied on the builder whatever the field is
+	if options.Ignore {
+		if options.DefaultFunc == "" {
+			return nil, nil
+		}
+		return []field{{Opts: options}}, nil
+	}
+
 	// retrieve typePrefixer for field type
 	typePrefixer := prefixer.NewPrefixer(astField.Type)
 	if err := typePrefixer.Valid(); err != nil {
@@ -59,6 +73,11 @@ func parseField(astField *ast.Field, sourcePackage string, typeParams []string) 
 
 	fields := make([]field, 0, len(astField.Names))
 	for _, name := range astField.Names {
+		// blank names in a field list (A, _ T) have no setter
+		if name.Name == "_" {
+			continue
+		}
+
 		// check field export and ignore option in case generation is done in another package
 		exported := typeExported && ast.IsExported(name.Name)
 		if sourcePackage != "" && !exported {

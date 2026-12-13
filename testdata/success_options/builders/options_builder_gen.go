@@ -27,7 +27,7 @@ func (b *OptionsBuilder) Copy() *OptionsBuilder {
 
 // Build returns built Options.
 func (b *OptionsBuilder) Build() (*testdata.Options, error) {
-	b = b.GetDefaultString().GetDefaultContext().SharedFunc().SetDefaultForceFuncName()
+	b = b.GetDefaultString().GetDefaultContext().SharedFunc().SetDefaultForceFuncName().SetDefaultBlank()
 
 	result := b.build
 	if err := result.Validate(); err != nil {

@@ -29,6 +29,8 @@ type Options struct {
 
 	privateField           string // should not be generated at all
 	privateFieldWithExport string `builder:"export"` // should not be generated at all even with export option
+
+	_ [8]byte `builder:"default_func=SetDefaultBlank"` // should not be generated but its default func should be
 }
 
 func (o *Options) Validate() error {

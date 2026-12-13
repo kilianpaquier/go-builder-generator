@@ -14,6 +14,8 @@ type SamePackage struct {
 
 	nonExported          string // should be added to builder but not exported
 	nonExportedExportOpt string `builder:"export"` // should be added to builder and exported since the option says so
+
+	_ [8]byte // blank fields are never added to builder
 }
 
 type unexportedType struct {

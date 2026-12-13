@@ -40,6 +40,12 @@ func (b *OptionsBuilder) SetDefaultForceFuncName() *OptionsBuilder {
 	return b
 }
 
+// SetDefaultBlank will be executed during Build function. It allows defining
+// some fields of Options at the end of builder in case those would depend on other fields.
+func (b *OptionsBuilder) SetDefaultBlank() *OptionsBuilder {
+	return b
+}
+
 // GetDefaultString will be executed during Build function. It allows defining
 // some fields of GenericOptions at the end of builder in case those would depend on other fields.
 func (b *GenericOptionsBuilder[T]) GetDefaultString() *GenericOptionsBuilder[T] {
