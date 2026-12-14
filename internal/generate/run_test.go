@@ -138,6 +138,10 @@ func TestRun_Errors(t *testing.T) {
 				},
 			},
 			{
+				Name:        "ElidedCompositeLit",
+				ErrContains: []string{"field '[ElidedLen]' validation: composite literal without type not implemented"},
+			},
+			{
 				Name:        "unexported",
 				ErrContains: []string{"is not exported (or one of its generic params is not) but generation destination is in an external package"},
 			},

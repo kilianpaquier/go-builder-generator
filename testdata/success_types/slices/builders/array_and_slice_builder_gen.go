@@ -68,6 +68,12 @@ func (b *ArrayAndSliceBuilder) ArrayCompositeLitEltsLen(arrayCompositeLitEltsLen
 	return b
 }
 
+// ArrayCompositeLitExportedEltLen sets ArrayAndSlice's ArrayCompositeLitExportedEltLen.
+func (b *ArrayAndSliceBuilder) ArrayCompositeLitExportedEltLen(arrayCompositeLitExportedEltLen [unsafe.Sizeof([1][]int{testdata.IntSlice})]byte) *ArrayAndSliceBuilder {
+	b.build.ArrayCompositeLitExportedEltLen = arrayCompositeLitExportedEltLen
+	return b
+}
+
 // ArrayCompositeLitLen sets ArrayAndSlice's ArrayCompositeLitLen.
 func (b *ArrayAndSliceBuilder) ArrayCompositeLitLen(arrayCompositeLitLen [unsafe.Sizeof(testdata.Pair{})]byte) *ArrayAndSliceBuilder {
 	b.build.ArrayCompositeLitLen = arrayCompositeLitLen
@@ -77,6 +83,12 @@ func (b *ArrayAndSliceBuilder) ArrayCompositeLitLen(arrayCompositeLitLen [unsafe
 // ArrayCompositeLitPkgLen sets ArrayAndSlice's ArrayCompositeLitPkgLen.
 func (b *ArrayAndSliceBuilder) ArrayCompositeLitPkgLen(arrayCompositeLitPkgLen [unsafe.Sizeof([1]context.Context{})]byte) *ArrayAndSliceBuilder {
 	b.build.ArrayCompositeLitPkgLen = arrayCompositeLitPkgLen
+	return b
+}
+
+// ArrayCompositeLitPtrLen sets ArrayAndSlice's ArrayCompositeLitPtrLen.
+func (b *ArrayAndSliceBuilder) ArrayCompositeLitPtrLen(arrayCompositeLitPtrLen [unsafe.Sizeof(&testdata.Pair{})]byte) *ArrayAndSliceBuilder {
+	b.build.ArrayCompositeLitPtrLen = arrayCompositeLitPtrLen
 	return b
 }
 

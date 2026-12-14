@@ -42,6 +42,10 @@ type ArrayAndSlice struct {
 	ArrayCompositeLitUnexportedLen [unsafe.Sizeof(pair{})]byte
 	MixedBlank, _                  int64
 
+	ArrayCompositeLitPtrLen           [unsafe.Sizeof(&Pair{})]byte
+	ArrayCompositeLitExportedEltLen   [unsafe.Sizeof([1][]int{IntSlice})]byte
+	ArrayCompositeLitUnexportedEltLen [unsafe.Sizeof([1][]int{intSlice})]byte
+
 	_ [64 - unsafe.Sizeof(Pair{})%64]byte
 
 	IgnoredUnsupported [unsafe.Sizeof(func() {})]byte `builder:"ignore"`
